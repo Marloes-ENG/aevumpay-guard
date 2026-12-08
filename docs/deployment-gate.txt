@@ -1,0 +1,30 @@
+AevumPay Guard — Phase 3 deployment gate
+evaluated at 2026-12-07 19:11:22Z (UTC)
+---------------------------------------------------------------------------
+  rpc                      https://rpc-test.qday.info
+  chain id                 44005
+  block                    5135002
+  base fee                 7 wei
+  node suggestion          1000000000 wei
+  planned gas price        300000000 wei
+---------------------------------------------------------------------------
+  tUSD8 address            0x456569838f1d43009A91ebA4263147Afd7233483
+  tUSD8 symbol             tUSD8
+  tUSD8 decimals           6
+  tUSD8 bytecode           2994 hex chars
+---------------------------------------------------------------------------
+  deployer                 0xE3cB64fCD7069D4be42895422dB6ACd72473262D
+  tQDAY (wei)              0
+  tQDAY                    0
+  tUSD8 (base units)       0
+  tUSD8                    0.000000
+  creation cost (min)      ~0.000000000024000000 tQDAY (3000000 gas @ 8 wei, base fee + 1)
+  creation cost (planned)  ~0.000900000000000000 tQDAY (3000000 gas @ 300000000 wei)
+  creation cost (ceiling)  ~0.003000000000000000 tQDAY (3000000 gas @ 1000000000 wei, node suggestion)
+---------------------------------------------------------------------------
+[31mBLOCKED[0m  deployer holds 0 tQDAY. Nothing will be broadcast.
+         Fund 0xE3cB64fCD7069D4be42895422dB6ACd72473262D with tQDAY at https://faucet.qday.info
+
+VERDICT: BLOCKED — no transaction was sent.
+(The vault needs no tUSD8 at deploy time; a zero tUSD8 balance only means no deposit test
+ has been funded yet. Movement in the tUSD8 column above would have to be settled manually.)

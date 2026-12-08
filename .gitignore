@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Secrets — NEVER commit. Keys live only in .env on your own machine.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+**/.env
+!.env.example
+secrets/
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Foundry build output / local broadcast artefacts (local-only, never "live")
+# ---------------------------------------------------------------------------
+out/
+cache/
+broadcast/
+lcov.info
+coverage/
+.solc-lock.json
+
+# Foundry dependencies (restore with `forge install`)
+lib/
+
+# ---------------------------------------------------------------------------
+# Generated preflight snapshots (regenerate with `make preflight`)
+# ---------------------------------------------------------------------------
+docs/preflight-latest.txt
+docs/preflight-*.log
+
+# ---------------------------------------------------------------------------
+# Python / agent layer
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Node (only if a JS/TS client is added later)
+# ---------------------------------------------------------------------------
+node_modules/
+package-lock.json
+yarn.lock
+
+# ---------------------------------------------------------------------------
+# OS / editor noise
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

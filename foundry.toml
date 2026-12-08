@@ -1,0 +1,67 @@
+# ===========================================================================
+# AevumPay Guard — Foundry configuration
+# Target: QDay Aevum Testnet (chain ID 44005, native gas token tQDAY)
+# ===========================================================================
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+bytecode_hash = "none"
+cbor_metadata = false
+remappings = []
+fs_permissions = [{ access = "read", path = "./" }]
+
+# Solidity test conventions (no contracts written yet — Phase 2)
+gas_reports = ["*"]
+ffi = false
+verbosity = 2
+
+# CI-friendly defaults
+sizes = true
+
+# ---------------------------------------------------------------------------
+# Named RPC endpoints. `aevum` comes from QDAY_RPC_URL in .env so there is
+# exactly one place the live endpoint is defined.
+# ---------------------------------------------------------------------------
+[rpc_endpoints]
+aevum = "${QDAY_RPC_URL}"
+
+# ---------------------------------------------------------------------------
+# Block explorer verification (used from Phase 2 onwards)
+# ---------------------------------------------------------------------------
+[etherscan]
+aevum = { key = "${QDAY_VERIFIER_API_KEY}", url = "${QDAY_VERIFIER_URL}", chain = 44005 }
+
+# ---------------------------------------------------------------------------
+# Linting. Two default advisories are excluded, with the reason each one is
+# inapplicable rather than merely inconvenient:
+#   block-timestamp   this vault is a time-policy contract: session expiry and the
+#                     rolling 24h window are *defined* by block.timestamp, and a
+#                     validator's seconds of skew can only ever shift a window edge.
+#   reentrancy-no-eth the lint cannot see the `nonReentrant` mutex that every
+#                     token-touching entry point holds, so the two reports inside
+#                     `_pullExact` / `_pushExact` are false positives. The mutex is
+#                     tested directly (see the hostile-token tests).
+# unsafe-typecast stays enabled and is disabled per line, where each cast is
+# provably in range.
+# ---------------------------------------------------------------------------
+[lint]
+exclude_lints = ["block-timestamp", "reentrancy-no-eth"]
+
+# ---------------------------------------------------------------------------
+# Formatter: house style for the Solidity that lands in Phase 2
+# ---------------------------------------------------------------------------
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = true
+int_types = "long"
+quote_style = "double"
+number_underscore = "thousands"
